@@ -20,7 +20,7 @@ jobs:
         python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
       - run: uv sync --group dev --frozen --python ${{ matrix.python-version }}
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Resolve dependencies afresh, ignoring uv.lock
         # Pin the interpreter: ubuntu-latest now ships Python 3.14, for which
         # TensorFlow publishes no wheels yet. Bump this when it does.
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Fail if Score-CAM.ipynb carries outputs
         run: |
           uv run --python 3.13 --with nbstripout nbstripout --verify Score-CAM.ipynb \
